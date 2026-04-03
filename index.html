@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eco Home Fence | Casas móviles y vallas premium</title>
+  <meta name="description" content="Eco Home Fence: casas móviles y vallas premium con una imagen natural, moderna y orientada a conversión." />
+  <style>
+    :root {
+      --green: #6c8b5c;
+      --green-dark: #4f6743;
+      --green-soft: #dde7d6;
+      --sand: #f4f1ea;
+      --ink: #1f2a1e;
+      --muted: #5f6a5c;
+      --line: rgba(31,42,30,.12);
+      --white: #ffffff;
+      --max: 1180px;
+      --shadow: 0 18px 40px rgba(22,30,22,.10);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--sand);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+    .header {
+      position: absolute; inset: 0 0 auto 0; z-index: 20; padding: 18px 0;
+    }
+    .header-inner {
+      display: flex; justify-content: space-between; align-items: center; gap: 18px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.16);
+      padding: 10px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      color: white;
+      font-weight: 700;
+    }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(135deg, #8fb778, #527247);
+      display:flex; align-items:center; justify-content:center;
+      font-weight: 700;
+    }
+    .nav { display: flex; gap: 22px; align-items: center; color: white; font-size: 14px; }
+    .nav .btn-mini {
+      background: white; color: var(--ink); padding: 10px 16px; border-radius: 999px; font-weight: 700;
+    }
+    .hero {
+      min-height: 96vh;
+      display: flex; align-items: end; color: white;
+      background:
+        linear-gradient(180deg, rgba(10,15,10,.18), rgba(10,15,10,.55)),
+        url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+    }
+    .hero-content { width: 100%; padding: 132px 0 44px; }
+    .eyebrow {
+      display: inline-block; margin-bottom: 16px; padding: 8px 12px; border-radius: 999px;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18);
+      text-transform: uppercase; letter-spacing: .16em; font-size: 12px;
+    }
+    h1 {
+      font-size: clamp(38px, 6vw, 76px);
+      line-height: .98; margin: 0 0 16px; max-width: 900px; letter-spacing: -.03em;
+    }
+    .hero-sub {
+      max-width: 760px; font-size: clamp(17px, 2vw, 21px); color: rgba(255,255,255,.92); margin-bottom: 28px;
+    }
+    .actions { display:flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; padding: 15px 22px;
+      border-radius: 999px; font-weight: 700; transition: .2s ease;
+    }
+    .btn-primary { background: var(--green); color: white; }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-secondary { background: rgba(255,255,255,.12); color: white; border: 1px solid rgba(255,255,255,.16); }
+    .hero-strip {
+      margin-top: 34px;
+      background: rgba(255,255,255,.96);
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 18px;
+      display:grid; grid-template-columns: repeat(4,1fr); gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .strip-item {
+      background: #f2f0e9; border: 1px solid #e4dfd2; border-radius: 16px; padding: 16px;
+    }
+    .strip-item small { display:block; color: var(--muted); margin-bottom: 4px; }
+    .strip-item strong { font-size: 15px; }
+    section { padding: 84px 0; }
+    .section-head { max-width: 760px; margin-bottom: 28px; }
+    h2 { font-size: clamp(30px, 4vw, 50px); line-height: 1.04; margin: 0 0 14px; letter-spacing: -.03em; }
+    .lead { font-size: 18px; color: var(--muted); margin: 0; }
+    .intro {
+      background: var(--white); margin-top: -24px; position: relative; z-index: 5;
+      border-top-left-radius: 30px; border-top-right-radius: 30px;
+    }
+    .grid-2 { display:grid; grid-template-columns: 1.05fr .95fr; gap: 28px; align-items:start; }
+    .stats { display:grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+    .stat {
+      background: #f8f6f1; border:1px solid #ebe4d8; border-radius: 22px; padding: 24px;
+    }
+    .stat strong { display:block; font-size: 32px; margin-bottom: 8px; }
+    .stat span { color: var(--muted); }
+    .cards-3 { display:grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .card {
+      background: var(--white); border-radius: 26px; overflow: hidden; box-shadow: var(--shadow);
+    }
+    .card-image { height: 240px; background-size: cover; background-position: center; }
+    .card-body { padding: 24px; }
+    .card h3 { margin: 0 0 8px; font-size: 26px; }
+    .card p { margin: 0 0 16px; color: var(--muted); }
+    .tag {
+      display:inline-block; padding: 7px 10px; border-radius: 999px; background: var(--green-soft); color: var(--green-dark);
+      font-size: 12px; font-weight: 700; margin-right: 8px; margin-bottom: 8px;
+    }
+    .alt { background: #eef3eb; }
+    .features { display:grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+    .feature {
+      background: white; border-radius: 22px; padding: 24px; box-shadow: var(--shadow);
+    }
+    .feature h4 { margin: 0 0 8px; font-size: 20px; }
+    .feature p { margin: 0; color: var(--muted); }
+    .cta-box {
+      background: linear-gradient(135deg, #607d52, #3f5740);
+      color: white; border-radius: 30px; padding: 46px; box-shadow: var(--shadow);
+    }
+    .cta-box p { max-width: 650px; color: rgba(255,255,255,.9); }
+    .footer {
+      background: #1f261d; color: #d8ddd2; padding: 60px 0 30px;
+    }
+    .footer-grid { display:grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 26px; }
+    .footer h4 { color: white; margin: 0 0 14px; }
+    .footer p { margin: 0 0 8px; }
+    .footnote { border-top: 1px solid rgba(255,255,255,.08); margin-top: 22px; padding-top: 18px; font-size: 13px; color: #aeb6a7; }
+    @media (max-width: 1080px) {
+      .hero-strip, .grid-2, .cards-3, .features, .footer-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 720px) {
+      .nav a:not(.btn-mini) { display:none; }
+      .stats { grid-template-columns: 1fr; }
+      section { padding: 64px 0; }
+      .hero-content { padding-top: 110px; }
+      .cta-box { padding: 30px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="header">
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="brand-mark">E</div>
+          <span>Eco Home Fence</span>
+        </div>
+        <nav class="nav">
+          <a href="#casas">Casas móviles</a>
+          <a href="vallas.html">Vallas premium</a>
+          <a href="#porque">Ventajas</a>
+          <a href="contacto.html">Contacto</a>
+          <a class="btn-mini" href="contacto.html">Solicitar información</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="container hero-content">
+      <span class="eyebrow">Casas móviles + vallas premium</span>
+      <h1>Una web pensada para vender primero las casas y reforzar después la línea de vallas premium.</h1>
+      <p class="hero-sub">Primera propuesta visual para Eco Home Fence: una imagen natural, limpia y comercial, con las casas móviles como negocio principal y las vallas de jardín como segunda línea de producto.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#casas">Ver casas</a>
+        <a class="btn btn-secondary" href="vallas.html">Ver vallas</a>
+      </div>
+
+      <div class="hero-strip">
+        <div class="strip-item"><small>Modelos de casas</small><strong>Eco 34 · Eco 256 · Eco 373</strong></div>
+        <div class="strip-item"><small>Catálogo de vallas</small><strong>Privacy · Mid-Trellis · Full-Trellis</strong></div>
+        <div class="strip-item"><small>Estilo visual</small><strong>Natural · Premium · Limpio</strong></div>
+        <div class="strip-item"><small>Objetivo</small><strong>Captar leads y convertirlos</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="intro">
+    <div class="container grid-2">
+      <div>
+        <div class="section-head">
+          <h2>La estructura correcta para Eco Home Fence ya está definida.</h2>
+          <p class="lead">La web debe priorizar las casas móviles, porque son la línea principal de venta, y después presentar las vallas premium como una segunda familia de producto.</p>
+        </div>
+        <p>Con el material que ya me has dado, la dirección está clara: construir una home con foco comercial, separar bien las dos líneas de negocio y dejar listas las fichas de producto para que después solo tengamos que incorporar planos, imágenes, textos y formularios.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>2 líneas</strong><span>casas móviles como foco principal y vallas premium como apoyo</span></div>
+        <div class="stat"><strong>3 modelos</strong><span>34, 56 y Eco 373 como estructura base de producto</span></div>
+        <div class="stat"><strong>3 vallas</strong><span>Privacy, Mid-Trellis y Full-Trellis como segunda línea</span></div>
+        <div class="stat"><strong>1 objetivo</strong><span>captar leads y dar imagen de marca seria desde ya</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="casas">
+    <div class="container">
+      <div class="section-head">
+        <h2>Casas móviles</h2>
+        <p class="lead">La navegación comercial debe arrancar aquí. Estas páginas son las que tienen que recibir más peso, más visibilidad y mejores llamadas a la acción.</p>
+      </div>
+      <div class="cards-3">
+        <article class="card">
+          <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1448630360428-65456885c650?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="card-body">
+            <h3><a href="eco-34.html">Eco 34</a></h3>
+            <p>Modelo compacto para quienes buscan una solución práctica, visual y rápida de implantar.</p>
+            <span class="tag">Compacta</span><span class="tag">Captación rápida</span><span class="tag">Ficha individual</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="card-body">
+            <h3><a href="eco-256.html">Eco 256</a></h3>
+            <p>Punto medio ideal para una presentación comercial fuerte y equilibrio entre espacio y precio.</p>
+            <span class="tag">Equilibrio</span><span class="tag">Conversión</span><span class="tag">Plano + galería</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="card-body">
+            <h3><a href="eco-373.html">Eco 373</a></h3>
+            <p>Modelo más amplio para posicionar la parte más aspiracional y premium de la gama.</p>
+            <span class="tag">Premium</span><span class="tag">Más espacio</span><span class="tag">Mayor ticket</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="vallas">
+    <div class="container">
+      <div class="section-head">
+        <h2>Vallas premium</h2>
+        <p class="lead">Segunda línea de negocio: diseño exterior, privacidad, imagen premium y materiales con enfoque natural y duradero.</p>
+      </div>
+      <div class="cards-3">
+        <article class="card">
+          <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="card-body">
+            <h3>Privacy Fence</h3>
+            <p>La opción más orientada a privacidad, cerramiento residencial y estética exterior limpia.</p>
+            <span class="tag">Privacidad</span><span class="tag">Jardín</span><span class="tag">Bajo mantenimiento</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="card-body">
+            <h3>Mid-Trellis Fence</h3>
+            <p>Modelo intermedio para combinar privacidad, ventilación y un acabado visual más ligero.</p>
+            <span class="tag">Diseño</span><span class="tag">Ventilación</span><span class="tag">Exterior</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1473773508845-188df298d2d1?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="card-body">
+            <h3>Full-Trellis Fence</h3>
+            <p>Solución decorativa con estructura más abierta, ideal para jardín y zonas visibles.</p>
+            <span class="tag">Decorativa</span><span class="tag">Premium</span><span class="tag">Paisajismo</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="porque">
+    <div class="container">
+      <div class="section-head">
+        <h2>Cómo debe vender la web.</h2>
+        <p class="lead">La home no tiene que contarlo todo. Tiene que ordenar, filtrar y llevar al usuario a la ficha correcta o al formulario.</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <h4>Casas primero</h4>
+          <p>La línea principal va arriba y con mayor peso visual.</p>
+        </article>
+        <article class="feature">
+          <h4>Fichas claras</h4>
+          <p>Cada modelo debe tener galería, plano, detalles y llamada a la acción.</p>
+        </article>
+        <article class="feature">
+          <h4>Vallas bien separadas</h4>
+          <p>Como segunda línea, con identidad propia y buen apoyo visual.</p>
+        </article>
+        <article class="feature">
+          <h4>Lead capture</h4>
+          <p>Formulario, WhatsApp y petición de información visibles desde el principio.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta-box" id="contacto">
+        <h2>Siguiente paso: convertir esta estructura en la web real.</h2>
+        <p>Ya hay una primera base visual. El siguiente paso es meter material real: fotos, planos, catálogo, textos comerciales y formularios para captación.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="contacto.html">Solicitar información</a>
+          <a class="btn btn-secondary" href="#casas">Seguir revisando</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="display:inline-flex; background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.06);">
+            <div class="brand-mark">E</div>
+            <span>Eco Home Fence</span>
+          </div>
+          <p style="margin-top:16px; max-width:420px;">Primera propuesta web centrada en casas móviles como línea principal y vallas premium como soporte comercial.</p>
+        </div>
+        <div>
+          <h4>Estructura</h4>
+          <p>Inicio</p>
+          <p>Casas móviles</p>
+          <p><a href="vallas.html">Vallas premium</a></p>
+          <p><a href="contacto.html">Contacto</a></p>
+        </div>
+        <div>
+          <h4>Productos</h4>
+          <p>Eco 34</p>
+          <p>Eco 256</p>
+          <p>Eco 373</p>
+          <p>Privacy / Mid-Trellis / Full-Trellis</p>
+        </div>
+      </div>
+      <div class="footnote">Propuesta visual inicial para Eco Home Fence.</div>
+    </div>
+  </footer>
+</body>
+</html>
